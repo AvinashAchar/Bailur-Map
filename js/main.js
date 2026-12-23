@@ -1,4 +1,3 @@
-
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -464,7 +463,7 @@ function instances(geo,list,r,shadow=true){const cells=new Map();for(const t of 
  for(const L of cells.values()){const m=new THREE.InstancedMesh(geo,leafMat,L.length),o=new THREE.Object3D(),c=new THREE.Color();L.forEach(([x,z,s],i)=>{o.position.set(x,H(x,z),z);o.scale.set(s,s*(.85+rnd()*.35),s);o.rotation.y=rnd()*6.28;o.updateMatrix();m.setMatrixAt(i,o.matrix);c.setHSL(.24,.25,.74+rnd()*.24);m.setColorAt(i,c);if(r&&Math.abs(x)<425&&z>-295&&z<265)circles.push({x,z,r:r*s})});m.castShadow=shadow&&!mobile;m.computeBoundingSphere();scene.add(m)}}
 const tuftGeo=geoFrom(F=>{for(let i=0;i<7;i++){const a=i*.9,r=.28,x=Math.cos(a)*r,z=Math.sin(a)*r,c=i%2?'#5f9a32':'#79ad3e',t=[x*2,.42+(i%3)*.14,z*2];F.poly([[x-.07,0,z],[x+.07,0,z],t],c);F.poly([t,[x+.07,0,z],[x-.07,0,z]],c)}});
 const forestGeo=geoFrom(F=>{F.cyl(0,0,0,.22,.14,3,'#5d4632',5);for(const[x,y,z,r,q]of[[0,4.2,0,1.9,0],[1.2,3.3,.3,1.3,1],[-1.1,3.4,-.4,1.4,0],[.1,5.5,.2,1.3,1],[-.2,3.2,1.2,1.1,0]]){const g=new THREE.IcosahedronGeometry(r,0),p=g.attributes.position;for(let i=0;i<p.count;i+=3)F.poly([0,1,2].map(j=>[x+p.getX(i+j)*(1+.18*Math.sin(i*7+j)),y+p.getY(i+j)*.85,z+p.getZ(i+j)]),q?'#3a6a28':i%2?'#2c5522':'#487a2e')}});
-const bushGeo=geoFrom(F=>{for(const[x,y,z,r]of[[0,.55,0,.9],[.8,.4,.3,.6],[-.7,.4,-.3,.65]]){const g=new THREE.IcosahedronGeometry(r,0),p=g.attributes.position;for(let i=0;i<p.count;i+=3)F.poly([0,1,2].map(j=>[x+p.getX(i+j),y+p.getY(i+j)*.8,z+p.getZ(i+j)]),i%2?'#3f6f26':'#558a2f')}});
+const bushGeo=geoFrom(F=>{for(const[x,y,z,r]of[[0,.55,0,.9],[.8,.4,.3,.6],[-.7,.4,-.3,.65]]){const g=new THREE.IcosahedronGeometry(r,0),p=g.attributes.position;for(let i=0;i<p.count;i+=3)F.poly([0,1,2].map(j=>[x+p.getX(i+j),y+p.getY(i+j)*.8,z+p.getZ(i+j)]),i%2?'#3f6f26':'#558a3f')}});
 
 /* ---------- vehicles ---------- */
 const vm=new Map();
@@ -576,11 +575,8 @@ const _gp=new THREE.Vector3(),_pole=new THREE.Vector3();
 function driverStep(dt){
  if(!LION||!carBody.visible)return;
  const L=LION,st=car.steer,t=performance.now()/1000,spd=Math.abs(car.v);
- // Steering wheel turns smoothly with car.steer
  L.rim.rotation.z=st*3.4;
  carRoot.updateMatrixWorld(true);
- // Left & right hands grip the wheel and rotate naturally as you turn
- // Right hand (sd=1) briefly reaches down to shift when AE.shift > 0
  const shifting=(typeof AE!=='undefined'&&AE&&AE.shift>0.02);
  for(const sd of[1,-1]){
   if(sd>0&&shifting){
@@ -595,7 +591,6 @@ function driverStep(dt){
    L.reach(sd,_gp,_pole.set(sd*.42,-1,.18));
   }
  }
- // Subtle breathing, road vibration & lean into turns
  const breath=Math.sin(t*2.0)*.016;
  const roadBob=Math.sin(t*(6+spd*.35))*Math.min(.012,spd*.0006);
  L.B.head.rotation.y=st*1.05+Math.sin(t*.7)*.045;
@@ -609,10 +604,7 @@ let onFoot=false,kv=0,wph=0,lastStep=0,padTxt=0,jy=0,vy=0,landT=0,jHeld=false,gT
 const pk={x:0,z:0,h:0},KC={n:'Walk',back:3.8,up:1.85,ahead:2.8,side:.75};
 let doorAnim={active:false,mode:'out',t:0,dur:.9,doorPivot:null,seatDone:false};
 
-function ensureCarDoor(){
- // Disabled floating grey box; return null so car.glb looks clean
- return null;
-}
+function ensureCarDoor(){ return null; }
 
 function lionSeat(){
  const L=LION,B=L.B;
@@ -623,7 +615,6 @@ function lionSeat(){
  for(const b of L.bones)b.quaternion.copy(L.rest[b.name]);
  B.thighP.rotation.x=1.2;B.shinP.rotation.x=-1.3;
  B.thighM.rotation.x=1.2;B.shinM.rotation.x=-1.3;
- // Bent arms resting naturally toward wheel (no T-pose straight arms!)
  B.upP.rotation.set(-.55,0,-1.25);B.foreP.rotation.set(0,.85,0);
  B.upM.rotation.set(-.55,0,1.25);B.foreM.rotation.set(0,-.85,0);
 }
@@ -655,9 +646,7 @@ function getIn(){
 function toggleEnter(){onFoot?getIn():getOut()}
 $('enter').onclick=e=>{toggleEnter();e.target.blur()};
 
-function stepDoorAnim(dt){
- doorAnim.active=false;
-}
+function stepDoorAnim(dt){ doorAnim.active=false; }
 
 function walk(dt){
  if(window.__dlgLock&&window.__dlgLock.active){kv=0;return;}
@@ -688,7 +677,6 @@ function lionFoot(dt){
 
  for(const b of L.bones)b.quaternion.copy(L.rest[b.name]);
 
- // Clean, simple man-like stride: opposite arm & leg swing (no cross-body tangle)
  const thighAmp=lerp(.32,.68,runK)*walkK;
  let tP= s*thighAmp;
  let tM=-s*thighAmp;
@@ -710,7 +698,6 @@ function lionFoot(dt){
  B.thighP.rotation.x=tP; B.thighM.rotation.x=tM;
  B.shinP.rotation.x=sP;  B.shinM.rotation.x=sM;
 
- // Arms hang straight down along sides, swinging cleanly opposite to legs
  const dropZ=1.48;
  const armSwing=lerp(.26,.72,runK)*walkK;
  const armFwdP=air ? -.28 : (-s*armSwing - runK*.10);
@@ -719,12 +706,10 @@ function lionFoot(dt){
  B.upP.rotation.set(armFwdP, 0, -dropZ);
  B.upM.rotation.set(armFwdM, 0,  dropZ);
 
- // Simple, steady elbow bend (relaxed when walking, slightly tighter when running)
  const elbowBend=lerp(.24,.88,runK)*walkK + .16 + (air?.28:0);
  B.foreP.rotation.set(0,  elbowBend, 0);
  B.foreM.rotation.set(0, -elbowBend, 0);
 
- // Subtle torso lean & gentle breathing
  const breath=Math.sin(t*2.0)*.015*(1-walkK*.6);
  const leanFwd=lerp(.02,.18,runK)*walkK + (air?.08:0);
  B.spine.rotation.x=breath - leanFwd;
@@ -864,7 +849,7 @@ const horn=()=>{beep(415,.45);beep(523,.45)};
 function toggleMap(){bigMap=!bigMap;$('map').classList.toggle('big',bigMap)}
 function reset(){jy=0;vy=0;if(onFoot){onFoot=false;lionSeat();kv=0;camSnap=true;$('app').classList.remove('foot')}const n=nodes[nearest(car.x,car.z)];let best=0,bd=1e9;roads.forEach(R=>R.S.forEach((s,i)=>{const d=(s.x-car.x)**2+(s.z-car.z)**2;if(d<bd){bd=d;best=[R,i]}}));const[R,i]=best,s=R.S[i];
  const east=(-Math.sin(car.h))*s.tx+(-Math.cos(car.h))*s.tz>=0?1:-1;car.x=s.x+s.nx*east*R.w/4;car.z=s.z+s.nz*east*R.w/4;car.h=Math.atan2(-s.tx*east,-s.tz*east);car.v=0;camSnap=true}
-function pause(){if(!running)return;running=false;$('cover').hidden=false;$('go').textContent='Resume';$('again').hidden=false;hornOff();if(ac&&masterG)masterG.gain.setTargetAtTime(0,ac.currentTime,.05);try{speechSynthesis.cancel()}catch{}for(const k in keys)keys[k]=false;ctl.steer=0;lookBack=false}
+function pause(){if(!running)return;running=false;$('cover').hidden=false;$('go').textContent='Resume';$('again').hidden=false;hornOff();if(ac&&masterG)masterG.gain.setTargetAtTime(0,ac.currentTime,.05);try{speechSynthesis.cancel()}catch{}if(typeof window.stopAllLandmarkAudio==='function')window.stopAllLandmarkAudio();for(const k in keys)keys[k]=false;ctl.steer=0;lookBack=false}
 function resume(){if($('go').disabled||!$('opts').hidden)return;if(!window.__ttsUnlocked&&'speechSynthesis'in window){window.__ttsUnlocked=true;try{window.speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance('');u.volume=0;window.speechSynthesis.speak(u);}catch{}}if(introOn){introOn=false;orbYaw=0;orbPitch=0;camSnap=true}endIntro();audio();running=true;$('cover').hidden=true;document.activeElement?.blur()}
 $('go').onclick=resume;
 let introOn=true;$('app').classList.add('intro');
@@ -886,8 +871,8 @@ async function startIntro(){const v=$('introv'),hint=$('introHint');
 setTimeout(startIntro,0);
 $('again').onclick=()=>{mi=0;score=0;hits=0;car.fuel=100;store.set({});spawn();setMission();resume()};
 $('bCam').onclick=e=>{setCam((camMode+1)%CAMS.length);e.target.blur()};$('bNight').onclick=e=>{toggleNight();e.target.blur()};{const hb=$('bHorn');hb.addEventListener('pointerdown',()=>{audio();hornOn();hb.classList.add('down')});for(const ev of['pointerup','pointercancel','pointerleave'])hb.addEventListener(ev,()=>{hornOff();hb.classList.remove('down')})}
-$('bMute').onclick=e=>{sound=!sound;e.target.textContent=sound?'Mute':'Unmute';$('bSound').textContent=sound?'Sound on':'Sound off';try{if(masterG)masterG.gain.value=sound?1:0}catch{}e.target.blur()};
-$('bSound').onclick=e=>{sound=!sound;try{if(masterG)masterG.gain.value=sound?1:0}catch{}$('bMute').textContent=sound?'Mute':'Unmute';e.target.textContent=sound?'Sound on':'Sound off';e.target.blur()};$('bReset').onclick=e=>{reset();e.target.blur()};$('map').onclick=toggleMap;
+$('bMute').onclick=e=>{sound=!sound;e.target.textContent=sound?'Mute':'Unmute';$('bSound').textContent=sound?'Sound on':'Sound off';try{if(masterG)masterG.gain.value=sound?1:0}catch{}if(!sound&&typeof window.stopAllLandmarkAudio==='function')window.stopAllLandmarkAudio();e.target.blur()};
+$('bSound').onclick=e=>{sound=!sound;try{if(masterG)masterG.gain.value=sound?1:0}catch{}$('bMute').textContent=sound?'Mute':'Unmute';$('bSound').textContent=sound?'Sound on':'Sound off';if(!sound&&typeof window.stopAllLandmarkAudio==='function')window.stopAllLandmarkAudio();e.target.blur()};$('bReset').onclick=e=>{reset();e.target.blur()};$('map').onclick=toggleMap;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 /* ---------- physics ---------- */
@@ -1090,20 +1075,15 @@ function addP(kind,o){if(PPL.length>=NMAX)return null;const L=look(kind,o.hint);
 function spawnPeople(){
  let L=standList;if(mobile)L=L.filter(()=>rnd()<.55);
  for(const s of L){const r=rnd();addP(r<.58?'man':r<.86?'woman':'elder',{mode:'stand',x:s.x,z:s.z,h:s.h,hint:s.top})}
- /* walkers on the road shoulders */
  for(let i=0;i<(mobile?16:30);i++){const R=i%6===5?palli:main,side=rnd()<.5?1:-1,r=rnd();
   addP(r<.4?'man':r<.72?'woman':r<.8?'elder':r<.9?'sgirl':'sboy',{mode:'road',R,d:20+rnd()*(R.len-40),dir:rnd()<.5?1:-1,off:side*(R.w/2+R.shoulder*.55)})}
- /* standing groups chatting by shops and stalls */
  for(let i=0;i<(mobile?6:12);i++){const d=30+rnd()*(main.len-60),a=along(d),side=rnd()<.5?1:-1,off=side*(main.w/2+main.shoulder+1.1),cx=a.x+a.nx*off,cz=a.z+a.nz*off,n=2+Math.floor(rnd()*2);
   for(let k=0;k<n;k++){const ang=k/n*6.283,x=cx+Math.cos(ang)*.7,z=cz+Math.sin(ang)*.7;addP(rnd()<.5?'man':'woman',{mode:'stand',x,z,h:Math.atan2(cx-x,cz-z)})}}
- /* school playground */
  if(schoolF){for(let i=0;i<(mobile?20:34);i++)addP(rnd()<.5?'sboy':'sgirl',{mode:'play',F:schoolF,r:[-17,17,-30,-7],speed:2.4+rnd()*1.2});
   for(let i=0;i<6;i++){const q=schoolF.P(-3+i*1.2,0,-5+rnd()*2);addP(i%2?'sboy':'sgirl',{mode:'stand',x:q.x,z:q.z,h:schoolF.ry+Math.PI*.5})}
   for(const[x,z]of[[5,-16],[-6,-9]]){const q=schoolF.P(x,0,z);addP(rnd()<.5?'man':'woman',{mode:'stand',x:q.x,z:q.z,h:schoolF.ry+2.5})}}
- /* Maarigudi courtyard */
  if(tempF){for(let i=0;i<(mobile?9:16);i++){const r=rnd();addP(r<.4?'woman':r<.7?'man':r<.85?'elder':'girl',{mode:'temple',F:tempF,r:[-12,12,-8.3,.7],speed:.62+rnd()*.2,yo:.1})}
   for(const x of[-2.5,2.5]){const q=tempF.P(x,.1,-9.3);addP('priest',{mode:'stand',x:q.x,z:q.z,h:tempF.ry,yo:.5})}}
- /* theme park */
  {const F=new Frame(HILL.x,HILL.z,0);for(let i=0;i<(mobile?12:24);i++){const r=rnd();addP(r<.3?'man':r<.6?'woman':r<.75?'girl':r<.9?'boy':'elder',{mode:'park',F,r:[-9,9,3,38],speed:.7+rnd()*.3})}
   for(let i=0;i<6;i++)addP(rnd()<.5?'boy':'girl',{mode:'play',F,r:[-16,16,14,34],speed:2+rnd()});
   for(let i=0;i<8;i++){const q=F.P(-7+i*2,0,4+rnd()*3);addP(rnd()<.5?'man':'woman',{mode:'stand',x:q.x,z:q.z,h:Math.PI,yo:0})}}
@@ -1115,7 +1095,7 @@ function spawnPeople(){
  for(const p of PPL)pPose(p,0,0);for(const k in pM)pM[k].instanceMatrix.needsUpdate=true}
 function pPose(p,t,dt){
  let sw=0,al=0,tilt=0,lean=p.lean,bob=0,armR=0;
- const mv=p.moving,sp=p.mode==='play'?p.speed:p.speed;
+ const mv=p.moving;
  if(mv){p.ph+=dt*(p.mode==='play'?p.speed*3.9:p.speed*4.3);const amp=p.mode==='play'?.95:.62;sw=Math.sin(p.ph)*amp;al=-sw*.8;armR=sw*.8;bob=Math.abs(Math.cos(p.ph))*(p.mode==='play'?.07:.025)}
  else if(p.pray){al=armR=-1.3;lean=.12+.28*Math.max(0,Math.sin(t*.7+p.ph))}
  else{al=Math.sin(t*1.3+p.ph)*.05;armR=-al;if(p.talk){const g=Math.max(0,Math.sin(t*.8+p.ph*2));al=-1.0*g;armR=-.5*Math.max(0,Math.sin(t*1.1+p.ph))}}
@@ -1143,14 +1123,13 @@ function peopleStep(dt,t){
       else{const sp=p.speed*dt;p.x+=ex/d*sp;p.z+=ez/d*sp;const want=Math.atan2(ex,ez),dh=Math.atan2(Math.sin(want-p.h),Math.cos(want-p.h));p.h+=dh*Math.min(1,dt*6);p.moving=1;p.pray=false}}
      p.y=H(p.x,p.z)+p.yo}}
    if(p.mode==='road')p.y=H(p.x,p.z)+.02;
-   /* a car hitting someone */
    if(Math.abs(car.v)>1.5){for(const k of[1.6,.2,-1.4]){if(Math.hypot(car.x+fx*k-p.x,car.z+fz*k-p.z)<.95){p.fall=2.8;score=Math.max(0,score-15);toast('Watch out for people! −15',1.5);speakLine(CHAT.hit[0],'Pedestrian',PITCH[p.kind]||1,VK[p.kind],p.x,p.z);crashHonks();beep(95,.25,'sawtooth',.18);break}}}}
   pPose(p,t,dt)}
  for(const k in pM)pM[k].instanceMatrix.needsUpdate=true}
 
 /* ---------------- sound ---------------- */
 let prevZone=null,lastAarti=-99,lastChat=-99,lastSayT=-99,dholStep=0,hornHeld=false,HORN=null,masterG=null,NB=null,AE=null,AI=null,AW=null,AR=null,AG=null,AQ=null,ACr=null,CH={},TS=[],near=[],aT={bird:2,bell:3,aarti:25,school:20,laugh:3,cheer:8,voice:2,say:10,note:0,bike:6,whistle:15,near:0,dhol:0,chat:3,hornChat:0};
-const ZN={};let speakT=null;
+const ZN={};
 function noiseSrc(){const s=ac.createBufferSource();s.buffer=NB;s.loop=true;s.start(0,Math.random()*1.5);return s}
 function mkNoise(type,f,q){const s=noiseSrc(),fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;const g=ac.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);return{fl,g}}
 function chatter(f1,f2,rate){const s=noiseSrc(),b1=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),mod=ac.createGain(),out=ac.createGain();out.gain.value=0;b1.type=b2.type='bandpass';b1.frequency.value=f1;b2.frequency.value=f2;b1.Q.value=5;b2.Q.value=7;mod.gain.value=.5;
@@ -1160,7 +1139,6 @@ function chatter(f1,f2,rate){const s=noiseSrc(),b1=ac.createBiquadFilter(),b2=ac
 function buildAudio(){
  masterG=ac.createGain();masterG.gain.value=0;const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=4;masterG.connect(comp);comp.connect(ac.destination);
  NB=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- /* engine: pulse-train wave, exhaust saturation, intake hiss, cylinder lope */
  const NH=40,re=new Float32Array(NH),im=new Float32Array(NH);for(let n=1;n<NH;n++)im[n]=(1/Math.pow(n,.8))*(n%2?1:.7)*(n>16?Math.max(0,1-(n-16)/24):1);
  const wave=ac.createPeriodicWave(re,im),o1=ac.createOscillator(),o2=ac.createOscillator(),o3=ac.createOscillator(),o4=ac.createOscillator();o1.setPeriodicWave(wave);o2.type='sawtooth';o3.type='triangle';o4.type='sine';
  const g1=ac.createGain(),g2=ac.createGain(),g3=ac.createGain(),g4=ac.createGain(),mix=ac.createGain(),sh=ac.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++)cv[i]=Math.tanh((i/512-1)*2.2);sh.curve=cv;sh.oversample='2x';
@@ -1180,11 +1158,9 @@ const ep=(f,t,type='sine',v=.05,dur=.3,pan=0,at=.005)=>{if(!ac)return;const o=ac
 const puff=(f,q,v,dur,t=0,pan=0,at=.02)=>{if(!ac)return;const s=ac.createBufferSource();s.buffer=NB;const fl=ac.createBiquadFilter(),g=ac.createGain(),t0=ac.currentTime+t;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+at);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(fl);fl.connect(g);let out=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}out.connect(masterG);s.start(t0,Math.random()*1.5,dur+.1)};
 const bell=(v,pan=0)=>{const b=480+Math.random()*120;[[1,1],[2.76,.5],[5.4,.3],[8.9,.18]].forEach(([m,a],i)=>ep(b*m,0,'sine',v*a,2.4/(1+i*.5),pan,.003))};
 const smallBell=(v,pan=0)=>[[1,1],[2.4,.5],[4.1,.3]].forEach(([m,a])=>ep(1500*m*.8,0,'sine',v*a,.45,pan,.002));
-const kick=(v,t=0)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+t;o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(45,t0+.18);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.25);o.connect(g);g.connect(masterG);o.start(t0);o.stop(t0+.3);puff(1800,1.5,v*.5,.05,t)};
+const kick=(v,t=0)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+t;o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(45,t0+.18);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.25);o.connect(g);o.connect(masterG);o.start(t0);o.stop(t0+.3);puff(1800,1.5,v*.5,.05,t)};
 const conch=(v)=>{if(!ac)return;const t0=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type=o2.type='sawtooth';o.frequency.value=262;o2.frequency.value=264;f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+.9);g.gain.setValueAtTime(v,t0+2.2);g.gain.exponentialRampToValueAtTime(.0001,t0+3.2);o.connect(f);o2.connect(f);f.connect(g);g.connect(masterG);o.start(t0);o2.start(t0);o.stop(t0+3.3);o2.stop(t0+3.3)};
-const squeal=(v,pan,base)=>{const o=ep(base,0,'sine',v,.28,pan,.01);if(o)o.frequency.exponentialRampToValueAtTime(base*(1.2+Math.random()*.5),ac.currentTime+.2)};
 const laugh=(v,pan,base=520)=>{for(let k=0;k<4;k++){puff(base+k*20,2.5,v,.12,k*.14,pan);ep(base*.5+k*8,k*.14,'sawtooth',v*.25,.12,pan)}};
-const voice=(v,pan,base=150)=>{const f=ac.createBiquadFilter();const t0=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(base,t0);o.frequency.linearRampToValueAtTime(base*(.8+Math.random()*.5),t0+.45);f.type='bandpass';f.frequency.value=600+Math.random()*900;f.Q.value=3;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+.08);g.gain.linearRampToValueAtTime(v*.6,t0+.25);g.gain.exponentialRampToValueAtTime(.0001,t0+.5);let out=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}o.connect(f);f.connect(g);out.connect(masterG);o.start(t0);o.stop(t0+.55)};
 const hCurve=(()=>{const c=new Float32Array(1024);for(let i=0;i<1024;i++)c[i]=Math.tanh((i/512-1)*3);return c})();
 function hornVoice(fa,fb,vol,pan=0){const t=ac.currentTime,env=ac.createGain(),mix=ac.createGain(),sh=ac.createWaveShaper(),bp=ac.createBiquadFilter();sh.curve=hCurve;bp.type='bandpass';bp.frequency.value=(fa+fb)*1.3;bp.Q.value=.5;
  const os=[[fa,'sawtooth',.5],[fb,'sawtooth',.5],[fa*2.01,'square',.12],[fb*.5,'triangle',.25]].map(([f,ty,gv])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.value=gv;o.connect(g);g.connect(mix);o.start(t);return o});
@@ -1198,62 +1174,31 @@ function crashHonks(){if(!ac||!sound)return;const rx=camera.matrixWorld.elements
   setTimeout(()=>{const hv=hornVoice(big?310:o.o.type==='auto'?470:o.o.type==='bike'?640:405,big?392:o.o.type==='auto'?590:o.o.type==='bike'?800:510,g*1.6,pan);setTimeout(()=>hv.off(.1),700+Math.random()*500)},140+k*190+Math.random()*160);k++}}
 const honkAt=(pan,v,type='car')=>{if(!ac)return;if(type==='auto'||type==='bike'){const a=type==='auto',h1=hornVoice(a?470:640,a?590:800,v*1.2,pan);setTimeout(()=>h1.off(.04),170);setTimeout(()=>{const h2=hornVoice(a?470:640,a?590:800,v*1.2,pan);setTimeout(()=>h2.off(.05),230)},260);return}
  const big=type==='bus'||type==='private'||type==='school',hv=hornVoice(big?310:405,big?392:510,v*1.6,pan);setTimeout(()=>hv.off(.08),(big?900:450))};
-function engineStart(){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain(),m=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(55,t);o.frequency.linearRampToValueAtTime(95,t+.9);lf.frequency.value=9;lg.gain.value=.5;m.gain.value=.5;
- g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.07,t+.1);g.gain.setValueAtTime(.07,t+.8);g.gain.exponentialRampToValueAtTime(.0001,t+1);lf.connect(lg);lg.connect(m.gain);o.connect(m);m.connect(g);g.connect(masterG);o.start(t);lf.start(t);o.stop(t+1.05);lf.stop(t+1.05);for(let k=0;k<6;k++)puff(300,1,.09,.05,k*.14)}
-const VOICES={
- market:[['ಅಕ್ಕಾ, ತರಕಾರಿ ತಾಜಾ ಇದೆ, ಬನ್ನಿ ಬನ್ನಿ!','Kannada','Sister, fresh vegetables, come come!'],['ಅಣ್ಣಾ, ಬಟ್ಟೆ ಕಡಿಮೆ ಬೆಲೆಗೆ ಸಿಗುತ್ತೆ!','Kannada','Brother, clothes at a low price!'],['ಮೀನು ತಾಜಾ ಇದೆ, ತಗೊಳ್ಳಿ!','Kannada','Fresh fish, take some!'],['ಬಿಸಿ ಬಿಸಿ ಚಹಾ, ಬನ್ನಿ ಅಣ್ಣ!','Kannada','Hot tea, come brother!'],['ಹೂವು ಬೇಕಾ ಅಕ್ಕಾ? ಮಲ್ಲಿಗೆ ಇದೆ!','Kannada','Flowers, sister? Jasmine is here!'],['ಎಂಚ ಉಲ್ಲರ್?','Tulu','How are you?'],['ಬಲೆ, ಬಲೆ, ಎಂಕ್ ಒಂಜಿ ಚಾ ಬೋಡು','Tulu','Come, come, I want one tea'],['ಮೀನ್ ತಾಜಾ ಉಂಡು, ಬಲೆ!','Tulu','Fresh fish is here, come!']],
- temple:[['ತಾಯೇ, ಕಾಪಾಡಮ್ಮ!','Kannada','Mother, protect us!'],['ಪ್ರಸಾದ ತಗೊಳ್ಳಿ','Kannada','Please take the prasada'],['ಜೈ ಮಾರಿಯಮ್ಮ!','Kannada','Victory to Mariyamma!'],['ಹರ ಹರ ಮಹಾದೇವ!','Kannada','Hara Hara Mahadeva!'],['ಕೈ ಮುಗೀರಿ, ಆರತಿ ಶುರು ಆಯ್ತು','Kannada','Fold hands, the aarti has begun'],['ಜೈ ತುಳುನಾಡ್!','Tulu','Victory to Tulunad!']],
- school:[['ಟೀಚರ್, ನಾನು ಮೊದಲು!','Kannada','Teacher, me first!'],['ಬಾ, ಆಟ ಆಡೋಣ!','Kannada','Come, let us play!'],['ಬೆಲ್ ಆಯ್ತು, ಬೇಗ ಬಾ!','Kannada','The bell rang, come fast!'],['ಓಡು ಓಡು, ಹಿಡಿ ಹಿಡಿ!','Kannada','Run run, catch catch!'],['ಮಸ್ತ್ ಲಾಯಿಕ್ ಉಂಡು ಆಟ!','Tulu','This game is very good!']],
- park:[['ಅಮ್ಮಾ, ನೋಡು ಎಷ್ಟು ದೊಡ್ಡ ಪರಶುರಾಮ!','Kannada','Mom, look how big Parashurama is!'],['ಒಂದು ಫೋಟೋ ತೆಗೆಯಿರಿ!','Kannada','Take a photo!'],['ವಾಹ್, ಎಷ್ಟು ಚೆನ್ನಾಗಿದೆ!','Kannada','Wow, how beautiful!'],['ಇಲ್ಲಿಂದ ಊರೆಲ್ಲ ಕಾಣುತ್ತೆ!','Kannada','The whole town is visible from here!'],['ಮಸ್ತ್ ಲಾಯಿಕ್ ಉಂಡು!','Tulu','It is very nice!']]};
 let PHV=[];function refreshVoices(){try{PHV=(window.speechSynthesis.getVoices()||[]).filter(x=>/^kn/i.test(x.lang))}catch{PHV=[]}}
 try{refreshVoices();window.speechSynthesis&&(window.speechSynthesis.onvoiceschanged=refreshVoices)}catch{}
-const PV={man:[.82,.95],man2:[.72,.9],woman:[1.1,1],woman2:[1.25,1.05],elder:[.62,.82],priest:[.58,.85],kid:[1.7,1.1],kid2:[1.5,1.05],sboy:[1.45,1.05],sgirl:[1.6,1.05],bus:[.7,1],bus2:[.8,1.05],auto:[.85,1.1],auto2:[.95,1.05],rider:[.9,1.12]};
-function phoneVoice(L,vk,px,pz){return false;
- if(!PHV.length)refreshVoices();if(!PHV.length)return false;
- try{const sy=window.speechSynthesis,k=vk&&vk.length?pick(vk):'man',fem=/woman|kid|sgirl/.test(k)&&k!=='sboy';
-  const isF=x=>/female|knf|(^|[^a-z])f($|[^a-z])/i.test(x.name+' '+x.voiceURI);const isM=x=>!isF(x)&&/male|knm/i.test(x.name+' '+x.voiceURI);
-  let v=PHV.find(x=>fem?isF(x):isM(x))||PHV[0];const pr=PV[k]||[1,1];let pt=pr[0];
-  if(!fem&&isF(v)&&PHV.length&&!PHV.find(isM))pt=Math.min(pt,.7);
-  let d=0;if(px!==null&&px!==undefined)d=Math.hypot(px-car.x,pz-car.z);
-  sy.cancel();const u=new SpeechSynthesisUtterance(L[0]);u.voice=v;u.lang=v.lang;u.pitch=Math.max(.1,Math.min(2,pt));u.rate=Math.max(.6,Math.min(1.3,pr[1]*(.97+Math.random()*.06)));u.volume=Math.max(.35,Math.min(1,(opt.vol/100)*(1.25-d/30)));sy.speak(u);return true}catch{return false}}
 let CLIPBUF={},clipsLoaded=false,curVoice=null;
-function loadClips(){return; if(clipsLoaded||!ac)return;clipsLoaded=true;try{const J=CLIPJSON;for(const k of Object.keys(J)){const bin=atob(J[k]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const p=ac.decodeAudioData(u.buffer,b=>{CLIPBUF[k]=b},()=>{});if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+function loadClips(){return;}
 const VK={woman:['woman','woman2'],man:['man','man2'],elder:['elder'],priest:['priest'],boy:['kid','kid2'],girl:['kid','kid2'],sboy:['sboy'],sgirl:['sgirl']};
 const ZV={market:['man','woman','man2','woman2'],temple:['woman','elder','priest'],school:['sboy','sgirl','kid'],park:['woman','man','kid']};
-function playVoice(L,vk,px,pz){return false;
- if(!ac||!sound||!opt.talk)return false;
- let keys=(vk||[]).filter(k=>CLIPBUF[L[0]+'|'+k]);
- if(!keys.length){keys=Object.keys(CLIPBUF).filter(k=>k.startsWith(L[0]+'|')).map(k=>k.split('|').pop())}
- if(!keys.length)return false;
- const buf=CLIPBUF[L[0]+'|'+pick(keys)];
- try{if(curVoice){curVoice.stop()}}catch{}
- const src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=.96+Math.random()*.08;
- const g=ac.createGain(),pn=ac.createStereoPanner?ac.createStereoPanner():null;
- let d=0,pan=0;if(px!==undefined&&px!==null){d=Math.hypot(px-car.x,pz-car.z);pan=camPan(px,pz,d)}
- g.gain.value=Math.max(.35,Math.min(1.6,1.7-d/14))*(vk&&(vk[0]==='bus'||vk[0]==='auto'||vk[0]==='rider')?1.15:1);
- src.connect(g);if(pn){pn.pan.value=pan;g.connect(pn);pn.connect(masterG)}else g.connect(masterG);
- src.start();curVoice=src;src.onended=()=>{if(curVoice===src)curVoice=null};return true}
-function speakLine(L,who,pitch=1,vk=null,px=null,pz=null){return;
- if(!opt.talk||!sound)return;if(playVoice(L,vk,px,pz))return;if(phoneVoice(L,vk,px,pz))return;
- try{const sy=window.speechSynthesis;if(!sy)return;const v=sy.getVoices().find(x=>/^kn/i.test(x.lang));if(!v)return;sy.cancel();const u=new SpeechSynthesisUtterance(L[0]);u.voice=v;u.lang=v.lang;u.volume=Math.min(1,opt.vol/100);u.pitch=pitch;sy.speak(u)}catch{}}
-function speak(zone){return;}
+function playVoice(){return false;}
+function speakLine(){return;}
+function speak(){return;}
 const PITCH={woman:1.3,man:.95,elder:.85,boy:1.7,girl:1.7,sboy:1.45,sgirl:1.5,priest:.8};
 const CHAT={
- ped:[['ನಿಧಾನವಾಗಿ ಹೋಗಿ ಅಣ್ಣ!','Kannada','Go slowly, brother!'],['ಎಲ್ಲಿಗೆ ಹೋಗ್ತಿದ್ದೀರಿ?','Kannada','Where are you going?'],['ಹೊಸ ಕಾರಾ? ಚೆನ್ನಾಗಿದೆ!','Kannada','A new car? Looks good!'],['ಇವತ್ತು ಬಿಸಿಲು ಜಾಸ್ತಿ ಅಲ್ವಾ?','Kannada','It is very sunny today, no?'],['ಎಂಚ ಉಲ್ಲರ್?','Tulu','How are you?'],['ನಿಧಾನ ಪೋಲೆ!','Tulu','Go slowly!'],['ಕಾರ್ ಮಸ್ತ್ ಲಾಯಿಕ್ ಉಂಡು!','Tulu','The car is very nice!']],
- man:[['ಏ ಮಾರಾಯ, ನಿಧಾನ ಹೋಗು!','Kannada','Hey friend, go slow!'],['ಅಣ್ಣ, ಕಾರ್ಕಳಕ್ಕೆ ಹೋಗ್ತೀರಾ?','Kannada','Brother, going to Karkala?'],['ಒಳ್ಳೆ ಕಾರು ಮಾರಾಯ!','Kannada','Nice car, friend!']],
- woman:[['ಅಣ್ಣಾ, ನಿಧಾನವಾಗಿ ಹೋಗಿ, ಮಕ್ಕಳು ಇದ್ದಾರೆ!','Kannada','Brother, go slowly, there are children!'],['ಅಯ್ಯೋ, ಎಷ್ಟು ಜೋರಾಗಿ ಹೋಗ್ತಿದ್ದೀರಿ!','Kannada','Oh, how fast you are going!'],['ಅಂಗಡಿಗೆ ಹೋಗ್ತಿದ್ದೀನಿ','Kannada','I am going to the shop']],
- elder:[['ಮಗ, ನಿಧಾನ ಹೋಗು ಮಗ','Kannada','Son, go slowly son'],['ದೇವರು ಒಳ್ಳೇದು ಮಾಡಲಿ','Kannada','May God bless you'],['ನಮ್ಮ ಕಾಲದಲ್ಲಿ ಈ ಕಾರು ಇರಲಿಲ್ಲ!','Kannada','In our time there was no such car!']],
- kid:[['ಅಣ್ಣಾ, ಒಂದು ರೌಂಡ್ ಕರ್ಕೊಂಡು ಹೋಗಿ!','Kannada','Brother, take me for a round!'],['ಹಾಯ್ ಅಣ್ಣ, ಟಾಟಾ!','Kannada','Hi brother, bye bye!'],['ಮಸ್ತ್ ಲಾಯಿಕ್ ಉಂಡು ಕಾರ್!','Tulu','Very nice car!']],
- bus:[['ಸೈಡ್ ಕೊಡಿ, ಸೈಡ್!','Kannada','Give side, side!'],['ಕಾರ್ಕಳ ಕಾರ್ಕಳ, ಉಡುಪಿ ಉಡುಪಿ, ಹತ್ತಿ ಹತ್ತಿ!','Kannada','Karkala Karkala, Udupi Udupi, get in!'],['ಸೈಡ್ ಕೊರ್ಲೆ!','Tulu','Give side!']],
- auto:[['ಅಣ್ಣ, ಆಟೋ ಬೇಕಾ?','Kannada','Brother, need an auto?'],['ಬೈಲೂರಿಂದ ಕಾರ್ಕಳ, ಬನ್ನಿ ಅಣ್ಣ!','Kannada','Bailur to Karkala, come brother!'],['ಬಲೆ, ಬಲೆ, ಆಟೋ ಉಂಡು!','Tulu','Come, come, auto is here!']],
- bike:[['ಏ, ನೋಡ್ಕೊಂಡು ಹೋಗಿ!','Kannada','Hey, watch where you go!'],['ದಾರಿ ಬಿಡಿ ಅಣ್ಣ!','Kannada','Leave the way, brother!'],['ಲೇಟಾಯ್ತು, ಸೈಡ್ ಕೊಡಿ!','Kannada','I am late, give side!']],
- horn:[['ಯಾಕೆ ಹಾರ್ನ್ ಮಾಡ್ತೀರಿ, ಬರ್ತೀನಿ!','Kannada','Why honk, I am coming!'],['ಒಂದು ನಿಮಿಷ, ಬರ್ತೀನಿ!','Kannada','One minute, I am coming!'],['ಹಾರ್ನ್ ಬೇಡ ಮಾರಾಯ, ಹೋಗ್ತೀನಿ!','Kannada','No horn friend, I am going!']],
- hit:[['ಅಯ್ಯೋ ದೇವರೇ, ನೋಡ್ಕೊಂಡು ಓಡಿಸಿ!','Kannada','Oh God, drive carefully!'],['ಅಯ್ಯೋ!','Kannada','Ouch!']]};
+ ped:[['ನಿಧಾನವಾಗಿ ಹೋಗಿ ಅಣ್ಣ!','Kannada','Go slowly, brother!']],
+ man:[['ಏ ಮಾರಾಯ, ನಿಧಾನ ಹೋಗು!','Kannada','Hey friend, go slow!']],
+ woman:[['ಅಣ್ಣಾ, ನಿಧಾನವಾಗಿ ಹೋಗಿ, ಮಕ್ಕಳು ಇದ್ದಾರೆ!','Kannada','Brother, go slowly, there are children!']],
+ elder:[['ಮಗ, ನಿಧಾನ ಹೋಗು ಮಗ','Kannada','Son, go slowly son']],
+ kid:[['ಅಣ್ಣಾ, ಒಂದು ರೌಂಡ್ ಕರ್ಕೊಂಡು ಹೋಗಿ!','Kannada','Brother, take me for a round!']],
+ bus:[['ಸೈಡ್ ಕೊಡಿ, ಸೈಡ್!','Kannada','Give side, side!']],
+ auto:[['ಅಣ್ಣ, ಆಟೋ ಬೇಕಾ?','Kannada','Brother, need an auto?']],
+ bike:[['ಏ, ನೋಡ್ಕೊಂಡು ಹೋಗಿ!','Kannada','Hey, watch where you go!']],
+ horn:[['ಯಾಕೆ ಹಾರ್ನ್ ಮಾಡ್ತೀರಿ, ಬರ್ತೀನಿ!','Kannada','Why honk, I am coming!']],
+ hit:[['ಅಯ್ಯೋ ದೇವರೇ, ನೋಡ್ಕೊಂಡು ಓಡಿಸಿ!','Kannada','Oh God, drive carefully!']]};
 const GEAR_MAX=[7,13,20,28,40];
 function sndUpdate(dt){
  if(!ac||!masterG)return;const t=ac.currentTime,v=Math.abs(car.v);
  masterG.gain.setTargetAtTime(running&&sound?Math.pow(opt.vol/100,1.4):0,t,.08);
- /* engine with gears, throttle blips and exhaust pops */
  const thr=!onFoot&&(keys.up||(opt.auto&&!keys.down&&!keys.brake))&&car.fuel>0?1:0;
  let g=AE.gear;if(g<5&&v>GEAR_MAX[g-1]*.93){g++;AE.shift=.2}else if(g>1&&v<GEAR_MAX[g-2]*.62){g--;AE.shift=.12}AE.gear=g;
  AE.shift=Math.max(0,AE.shift-dt);
@@ -1269,35 +1214,24 @@ function sndUpdate(dt){
  AW.g.gain.setTargetAtTime(.06*Math.pow(v/33,2),t,.1);AW.fl.frequency.setTargetAtTime(500+v*30,t,.1);
  AR.g.gain.setTargetAtTime(off?0:.005+.045*(v/33),t,.1);AG.g.gain.setTargetAtTime(off?.1*(v/20):0,t,.1);
  AQ.g.gain.setTargetAtTime(clamp01((Math.abs(car.steer)*v-11)/6)*.05,t,.05);
- /* ambience weights */
  const wz=(x,z,R)=>clamp01((R-Math.hypot(car.x-x,car.z-z))/(R*.55));
  const w={temple:ZN.temple?wz(ZN.temple.x,ZN.temple.z,ZN.temple.R):0,school:ZN.school?wz(ZN.school.x,ZN.school.z,ZN.school.R):0,park:wz(HILL.x,HILL.z+10,125),market:clamp01(1-(Math.abs(car.x+5)-105)/45)*clamp01(1-Math.max(0,roadDist(car.x,car.z)-13)/16)};
  CH.market.gain.setTargetAtTime(.04*w.market,t,.3);CH.school.gain.setTargetAtTime(.05*w.school,t,.3);CH.park.gain.setTargetAtTime(.045*w.park,t,.3);
  ACr.g.gain.setTargetAtTime(0,t,.5);
- /* scheduled events */
  for(const k in aT)aT[k]-=dt;
- if(aT.bird<0){aT.bird=1.2+Math.random()*3;if(false){const p=Math.random()*1.6-.8,b=2400+Math.random()*1800,vv=.018*(1-nightK);for(let k=0;k<2+Math.floor(Math.random()*3);k++)ep(b*(1+k*.12),k*.11,'sine',vv,.1,p)}}
  if(w.temple>.05&&aT.bell<0){aT.bell=2.5+Math.random()*4;bell(.07*w.temple,Math.random()-.5)}
  if(w.temple>.25&&aT.aarti<0){aT.aarti=40+Math.random()*20;lastAarti=wClock;conch(.06*w.temple);for(let k=0;k<20;k++){kick(.1*w.temple,3.4+k*.36);if(k%2)smallBell(.05*w.temple,0)}speak('temple')}
  if(w.school>.1){if(aT.laugh<0){aT.laugh=.5+Math.random()*1.2;const pn=Math.random()*1.6-.8;laugh(.008*w.school,pn,600)}
-  if(aT.school<0){aT.school=38+Math.random()*12;for(let k=0;k<14;k++)ep(784,k*.34,'sine',.022*w.school,.28,0,.01)}
-  if(aT.whistle<0){aT.whistle=22+Math.random()*10;0}}
+  if(aT.school<0){aT.school=38+Math.random()*12;for(let k=0;k<14;k++)ep(784,k*.34,'sine',.022*w.school,.28,0,.01)}}
  if(w.park>.1){if(aT.laugh<0){aT.laugh=1+Math.random()*2.2;laugh(.008*w.park,Math.random()-.5,520)}
   if(aT.cheer<0){aT.cheer=9+Math.random()*8;puff(900,.7,.03*w.park,1.8,0,0,.5)}
-  if(aT.dhol<0&&(wClock%26<15||nightK>.3)){aT.dhol=.2;const st=dholStep++%16;if([1,0,0,1,0,1,0,0,1,0,0,1,0,1,1,0][st])kick(.04*w.park);if(st%2===0)0;if(st%4===2)0}
+  if(aT.dhol<0&&(wClock%26<15||nightK>.3)){aT.dhol=.2;const st=dholStep++%16;if([1,0,0,1,0,1,0,0,1,0,0,1,0,1,1,0][st])kick(.04*w.park)}
   if(nightK>.35&&aT.note<0){aT.note=.28;const sc=[392,440,523,587,659,784,880];ep(sc[Math.floor(Math.random()*sc.length)],0,'sine',.016*w.park,.5,Math.random()*.6-.3)}}
  if(w.market>.1){if(aT.voice<0){aT.voice=30}
   if(aT.bike<0){aT.bike=7+Math.random()*9;ep(1500,0,'sine',.012*w.market,.09,.5)}}
  const zone=w.temple>.55?'temple':w.school>.55?'school':w.park>.55?'park':w.market>.5?'market':null;
  if(zone!==prevZone){if(zone){aT.say=Math.min(aT.say,1.2);if(zone==='temple'&&wClock-lastAarti>30)aT.aarti=Math.min(aT.aarti,1)}prevZone=zone}
  if(zone&&aT.say<0){aT.say=24+Math.random()*14;speak(zone)}
- /* people and drivers talk to you as you pass */
- if(aT.chat<0){aT.chat=.6;if(wClock-lastChat>20&&wClock-lastSayT>10){let bp=null,bd=13;for(const p of PPL){if(p.fall>0)continue;const d=Math.hypot(p.x-car.x,p.z-car.z);if(d<bd){bd=d;bp=p}}
-   let vb=null,vd=11;for(const e of near){if(e.d<vd){vd=e.d;vb=e.o}}
-   if((bp||vb)&&Math.random()<.65){lastChat=wClock;if(bp&&(!vb||bd<=vd)){const kid=/boy|girl/.test(bp.kind);speakLine(pick(kid?CHAT.kid:(CHAT[bp.kind]&&Math.random()<.6?CHAT[bp.kind]:CHAT.ped)),kid?'Child':'Pedestrian',PITCH[bp.kind]||1,VK[bp.kind],bp.x,bp.z)}
-    else{const big=vb.type==='bus'||vb.type==='private'||vb.type==='school';speakLine(pick(big?CHAT.bus:vb.type==='auto'?CHAT.auto:CHAT.bike),big?'Bus driver':vb.type==='auto'?'Auto driver':'Rider',.9,big?['bus','bus2']:vb.type==='auto'?['auto','auto2']:['rider'],vb.x,vb.z)}}}}
- if(hornHeld&&aT.hornChat<0){aT.hornChat=5;let bp=null,bd=16;for(const p of PPL){if(p.fall>0)continue;const d=Math.hypot(p.x-car.x,p.z-car.z);if(d<bd){bd=d;bp=p}}if(bp&&wClock-lastSayT>2.5)speakLine(pick(CHAT.horn),'Pedestrian',PITCH[bp.kind]||1,VK[bp.kind],bp.x,bp.z)}
- /* nearest traffic: engines, doppler, passing hiss, horns */
  if(aT.near<0){aT.near=.3;near=traffic.map(o=>({o,d:Math.hypot(o.x-car.x,o.z-car.z)})).filter(e=>e.d<80).sort((a,b)=>a.d-b.d).slice(0,3)}
  const cvx=-Math.sin(car.h)*car.v,cvz=-Math.cos(car.h)*car.v,rx=camera.matrixWorld.elements[0],rz=camera.matrixWorld.elements[2];
  TS.forEach((S,k)=>{const e=near[k];if(!e||!(e.o===S.t||(S.t=e.o))){S.sg.gain.setTargetAtTime(0,t,.1);return}
@@ -1367,7 +1301,6 @@ function buildWorld(){
 /* ---------- boot ---------- */
 async function boot(){
  try{await Promise.race([Promise.all([document.fonts.load("800 40px 'Baloo Tamma 2'",'ಬೈಲೂರು'),document.fonts.load("800 40px 'Baloo Tamma 2'",'Bailur')]),new Promise(r=>setTimeout(r,2500))])}catch{}
- /* signs drawn before the font arrived are fine with the fallback face */
  await loadModels();parked();flush();buildWorld();instances(palmGeo,palms,.25);instances(crownGeo,trees,.35);instances(forestGeo,jungle,.3,false);instances(bushGeo,bushes,0,false);instances(tuftGeo,tufts,0,false);
  try{await loadCar()}catch(e){console.error(e);part(carBody,1.9,.7,4.3,0,.7,0,'#8a0a16');wheels(carBody,[[-.85,1.4],[.85,1.4],[-.85,-1.4],[.85,-1.4]],.36,.28)}
  const s=store.get();if(s.mi>0&&s.mi<MIS.length){mi=s.mi;score=s.score||0}
@@ -1492,7 +1425,6 @@ boot();
     return { speak, stop };
   })();
 
-  // Hide any legacy text-message dialogue UI and talk prompt
   const box = document.getElementById('dlgBox');
   if (box) box.classList.add('hidden');
   const talkTip = document.getElementById('talkTip');
@@ -1567,7 +1499,6 @@ boot();
       } else if (this.isTemple && d > 36) {
         this.shoesRemoved = false;
       }
-      // Auto-speak when entering the glowing trigger ring (10s cooldown)
       const nowMs = performance.now();
       if (!this.lastAutoMs) this.lastAutoMs = -1e9;
       if (d <= this.radius && (nowMs - this.lastAutoMs) > 10000 && typeof running !== 'undefined' && running) {
@@ -1621,7 +1552,6 @@ boot();
     })
   ];
 
-  // Raycast ONLY when user clicks on an NPC character mesh
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const viewCanvas = document.getElementById('view');
@@ -1646,115 +1576,122 @@ boot();
     if (e.code === 'Escape') npcVoice.stop();
   });
 
-  // Mariyamma Temple MP3 song (Sarva Mangala Mangalye) with smooth distance fade
-  let mariAudio = null;
-  let mariCurVol = 0;
-  function updateMariyammaSong(level) {
-    if (typeof sound !== 'undefined' && !sound) level = 0;
-    if (typeof running !== 'undefined' && !running) level = 0;
-    const masterScale = (typeof opt !== 'undefined' && opt && typeof opt.vol === 'number') ? (opt.vol / 100) : 0.85;
-    const target = Math.max(0, Math.min(1, level * 0.82 * masterScale));
-    if (!mariAudio && target > 0.01) {
-      mariAudio = new Audio('assets/audio/mariyamma_song.mp3');
-      mariAudio.loop = true;
-      mariAudio.preload = 'auto';
-      mariAudio.volume = 0;
-    }
-    if (!mariAudio) return;
-    // Smooth fade in when entering, smooth fade down when leaving
-    const step = target > mariCurVol ? 0.045 : 0.03;
-    if (Math.abs(target - mariCurVol) <= step) mariCurVol = target;
-    else mariCurVol += Math.sign(target - mariCurVol) * step;
-    mariAudio.volume = Math.max(0, Math.min(1, mariCurVol));
-    if (mariCurVol > 0.005) {
-      if (mariAudio.paused) mariAudio.play().catch(() => {});
-    } else if (!mariAudio.paused) {
-      mariAudio.pause();
+  // Centralized hard-stop + fade-out landmark MP3 controller
+  const zoneTracks = {
+    mariyamma: { src: 'assets/audio/mariyamma_song.mp3', audio: null, vol: 0 },
+    mahalingeshwara: { src: 'assets/audio/mahalingeshwara_song.mp3', audio: null, vol: 0 },
+    park: { src: 'assets/audio/parushram_park_song.mp3', audio: null, vol: 0 }
+  };
+
+  function stopZoneTrack(key) {
+    const tr = zoneTracks[key];
+    if (!tr) return;
+    tr.vol = 0;
+    if (tr.audio) {
+      try {
+        tr.audio.volume = 0;
+        tr.audio.pause();
+        tr.audio.currentTime = 0;
+      } catch {}
     }
   }
 
-  // Mahalingeshwara Temple MP3 song (Om Namah Shivay) with smooth distance fade
-  let mahaAudio = null;
-  let mahaCurVol = 0;
-  function updateTempleMusic(level) {
-    if (typeof sound !== 'undefined' && !sound) level = 0;
-    if (typeof running !== 'undefined' && !running) level = 0;
+  function stopAllLandmarkAudio() {
+    stopZoneTrack('mariyamma');
+    stopZoneTrack('mahalingeshwara');
+    stopZoneTrack('park');
+    npcVoice.stop();
+  }
+  window.stopAllLandmarkAudio = stopAllLandmarkAudio;
+
+  function syncZoneTrack(key, level) {
+    const tr = zoneTracks[key];
+    if (!tr) return;
+
+    const muted = (typeof sound !== 'undefined' && !sound) || (typeof running !== 'undefined' && !running);
+    if (muted || level <= 0.02) {
+      tr.vol = Math.max(0, tr.vol - 0.35);
+      if (tr.audio) {
+        try { tr.audio.volume = tr.vol; } catch {}
+      }
+      if (tr.vol <= 0.03) {
+        stopZoneTrack(key);
+      }
+      return;
+    }
+
     const masterScale = (typeof opt !== 'undefined' && opt && typeof opt.vol === 'number') ? (opt.vol / 100) : 0.85;
     const target = Math.max(0, Math.min(1, level * 0.82 * masterScale));
-    if (!mahaAudio && target > 0.01) {
-      mahaAudio = new Audio('assets/audio/mahalingeshwara_song.mp3');
-      mahaAudio.loop = true;
-      mahaAudio.preload = 'auto';
-      mahaAudio.volume = 0;
+    if (target <= 0.01) {
+      stopZoneTrack(key);
+      return;
     }
-    if (!mahaAudio) return;
-    // Smooth fade in when entering, smooth fade down to 0 and pause when leaving
-    const step = target > mahaCurVol ? 0.045 : 0.03;
-    if (Math.abs(target - mahaCurVol) <= step) mahaCurVol = target;
-    else mahaCurVol += Math.sign(target - mahaCurVol) * step;
-    mahaAudio.volume = Math.max(0, Math.min(1, mahaCurVol));
-    if (mahaCurVol > 0.005) {
-      if (mahaAudio.paused) mahaAudio.play().catch(() => {});
-    } else if (!mahaAudio.paused) {
-      mahaAudio.pause();
+
+    if (!tr.audio) {
+      tr.audio = new Audio(tr.src);
+      tr.audio.loop = true;
+      tr.audio.preload = 'auto';
+      tr.audio.volume = 0;
     }
+
+    const step = target > tr.vol ? 0.09 : 0.25;
+    if (Math.abs(target - tr.vol) <= step) tr.vol = target;
+    else tr.vol += Math.sign(target - tr.vol) * step;
+
+    try {
+      tr.audio.volume = Math.max(0, Math.min(1, tr.vol));
+      if (tr.audio.paused) {
+        tr.audio.play().catch(() => {});
+      }
+    } catch {}
   }
+
+  window.addEventListener('pagehide', stopAllLandmarkAudio);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAllLandmarkAudio();
+  });
 
   setInterval(() => {
     if (typeof car === 'undefined') return;
+    if (typeof running !== 'undefined' && !running) {
+      stopAllLandmarkAudio();
+      return;
+    }
+
     const nowSec = performance.now() / 1000;
     const playerPos = { x: car.x, z: car.z };
     let mariFade = 0;
     let mahaFade = 0;
     let parkFade = 0;
+
     for (const z of zones) {
       z.update(nowSec, playerPos);
       const d = Math.hypot(playerPos.x - z.x, playerPos.z - z.z);
       if (z.id === 'mariyamma' && d < 65) {
-        mariFade = Math.max(0, Math.min(1, (65 - d) / 50));
+        mariFade = Math.max(mariFade, Math.max(0, Math.min(1, (65 - d) / 35)));
       } else if (z.id === 'mahalingeshwara' && d < 65) {
-        mahaFade = Math.max(0, Math.min(1, (65 - d) / 50));
+        mahaFade = Math.max(mahaFade, Math.max(0, Math.min(1, (65 - d) / 35)));
       } else if (z.id === 'parushram_park' && d < 70) {
-        parkFade = Math.max(0, Math.min(1, (70 - d) / 55));
+        parkFade = Math.max(0, Math.min(1, (70 - d) / 35));
       }
     }
-  // Parushram Theme Park MP3 song with smooth distance fade-in and fade-off
-  let parkAudio = null;
-  let parkCurVol = 0;
-  function updateParkSong(level) {
-    if (typeof sound !== 'undefined' && !sound) level = 0;
-    if (typeof running !== 'undefined' && !running) level = 0;
-    const masterScale = (typeof opt !== 'undefined' && opt && typeof opt.vol === 'number') ? (opt.vol / 100) : 0.85;
-    const target = Math.max(0, Math.min(1, level * 0.82 * masterScale));
-    if (!parkAudio && target > 0.01) {
-      parkAudio = new Audio('assets/audio/parushram_park_song.mp3');
-      parkAudio.loop = true;
-      parkAudio.preload = 'auto';
-      parkAudio.volume = 0;
-    }
-    if (!parkAudio) return;
-    const step = target > parkCurVol ? 0.045 : 0.03;
-    if (Math.abs(target - parkCurVol) <= step) parkCurVol = target;
-    else parkCurVol += Math.sign(target - parkCurVol) * step;
-    parkAudio.volume = Math.max(0, Math.min(1, parkCurVol));
-    if (parkCurVol > 0.005) {
-      if (parkAudio.paused) parkAudio.play().catch(() => {});
-    } else if (!parkAudio.paused) {
-      parkAudio.pause();
-    }
-  }
 
-    // Exclusive proximity winner with smooth fade-out on non-winning zones
-    const best = Math.max(mariFade, mahaFade, parkFade);
-    const effMari = (mariFade === best && best > 0) ? mariFade : 0;
-    const effMaha = (mahaFade === best && best > 0 && mariFade !== best) ? mahaFade : 0;
-    const effPark = (parkFade === best && best > 0 && mariFade !== best && mahaFade !== best) ? parkFade : 0;
-    updateMariyammaSong(effMari);
-    updateTempleMusic(effMaha);
-    updateParkSong(effPark);
+    const candidates = [
+      ['mariyamma', mariFade],
+      ['mahalingeshwara', mahaFade],
+      ['park', parkFade]
+    ].sort((a, b) => b[1] - a[1]);
+
+    const winner = candidates[0][1] > 0.02 ? candidates[0][0] : null;
+    for (const [key, level] of candidates) {
+      if (key === winner) {
+        syncZoneTrack(key, level);
+      } else {
+        stopZoneTrack(key);
+      }
+    }
   }, 150);
 })();
-
 
 (() => {
   const hideUi = () => {
