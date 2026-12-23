@@ -1580,7 +1580,8 @@ boot();
   const zoneTracks = {
     mariyamma: { src: 'assets/audio/mariyamma_song.mp3', audio: null, vol: 0 },
     mahalingeshwara: { src: 'assets/audio/mahalingeshwara_song.mp3', audio: null, vol: 0 },
-    park: { src: 'assets/audio/parushram_park_song.mp3', audio: null, vol: 0 }
+    park: { src: 'assets/audio/parushram_park_song.mp3', audio: null, vol: 0 },
+    school: { src: 'assets/audio/school_song.mp3', audio: null, vol: 0 }
   };
 
   function stopZoneTrack(key) {
@@ -1600,6 +1601,7 @@ boot();
     stopZoneTrack('mariyamma');
     stopZoneTrack('mahalingeshwara');
     stopZoneTrack('park');
+    stopZoneTrack('school');
     npcVoice.stop();
   }
   window.stopAllLandmarkAudio = stopAllLandmarkAudio;
@@ -1663,6 +1665,7 @@ boot();
     let mariFade = 0;
     let mahaFade = 0;
     let parkFade = 0;
+    let schoolFade = 0;
 
     for (const z of zones) {
       z.update(nowSec, playerPos);
@@ -1676,10 +1679,19 @@ boot();
       }
     }
 
+    if (typeof ZN !== 'undefined' && ZN.school) {
+      const sd = Math.hypot(playerPos.x - ZN.school.x, playerPos.z - ZN.school.z);
+      const sRad = ZN.school.radius || ZN.school.R || 80;
+      if (sd < sRad) {
+        schoolFade = Math.max(0, Math.min(1, (sRad - sd) / 30));
+      }
+    }
+
     const candidates = [
       ['mariyamma', mariFade],
       ['mahalingeshwara', mahaFade],
-      ['park', parkFade]
+      ['park', parkFade],
+      ['school', schoolFade]
     ].sort((a, b) => b[1] - a[1]);
 
     const winner = candidates[0][1] > 0.02 ? candidates[0][0] : null;
