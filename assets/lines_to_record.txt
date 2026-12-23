@@ -1,0 +1,75 @@
+Bailur Drive - lines to record (short, natural, one by one)
+
+[VOICES / market]
+  ಅಕ್ಕಾ, ತರಕಾರಿ ತಾಜಾ ಇದೆ, ಬನ್ನಿ ಬನ್ನಿ!   (Kannada - Sister, fresh vegetables, come come!)
+  ಅಣ್ಣಾ, ಬಟ್ಟೆ ಕಡಿಮೆ ಬೆಲೆಗೆ ಸಿಗುತ್ತೆ!   (Kannada - Brother, clothes at a low price!)
+  ಮೀನು ತಾಜಾ ಇದೆ, ತಗೊಳ್ಳಿ!   (Kannada - Fresh fish, take some!)
+  ಬಿಸಿ ಬಿಸಿ ಚಹಾ, ಬನ್ನಿ ಅಣ್ಣ!   (Kannada - Hot tea, come brother!)
+  ಹೂವು ಬೇಕಾ ಅಕ್ಕಾ? ಮಲ್ಲಿಗೆ ಇದೆ!   (Kannada - Flowers, sister? Jasmine is here!)
+  ಎಂಚ ಉಲ್ಲರ್?   (Tulu - How are you?)
+  ಬಲೆ, ಬಲೆ, ಎಂಕ್ ಒಂಜಿ ಚಾ ಬೋಡು   (Tulu - Come, come, I want one tea)
+  ಮೀನ್ ತಾಜಾ ಉಂಡು, ಬಲೆ!   (Tulu - Fresh fish is here, come!)
+
+[VOICES / temple]
+  ತಾಯೇ, ಕಾಪಾಡಮ್ಮ!   (Kannada - Mother, protect us!)
+  ಪ್ರಸಾದ ತಗೊಳ್ಳಿ   (Kannada - Please take the prasada)
+  ಜೈ ಮಾರಿಯಮ್ಮ!   (Kannada - Victory to Mariyamma!)
+  ಹರ ಹರ ಮಹಾದೇವ!   (Kannada - Hara Hara Mahadeva!)
+  ಕೈ ಮುಗೀರಿ, ಆರತಿ ಶುರು ಆಯ್ತು   (Kannada - Fold hands, the aarti has begun)
+  ಜೈ ತುಳುನಾಡ್!   (Tulu - Victory to Tulunad!)
+
+[VOICES / school]
+  ಟೀಚರ್, ನಾನು ಮೊದಲು!   (Kannada - Teacher, me first!)
+  ಬಾ, ಆಟ ಆಡೋಣ!   (Kannada - Come, let us play!)
+  ಬೆಲ್ ಆಯ್ತು, ಬೇಗ ಬಾ!   (Kannada - The bell rang, come fast!)
+  ಓಡು ಓಡು, ಹಿಡಿ ಹಿಡಿ!   (Kannada - Run run, catch catch!)
+  ಮಸ್ತ್ ಲಾಯಿಕ್ ಉಂಡು ಆಟ!   (Tulu - This game is very good!)
+
+[CHAT / ped]
+  ನಿಧಾನವಾಗಿ ಹೋಗಿ ಅಣ್ಣ!   (Kannada - Go slowly, brother!)
+  ಎಲ್ಲಿಗೆ ಹೋಗ್ತಿದ್ದೀರಿ?   (Kannada - Where are you going?)
+  ಹೊಸ ಕಾರಾ? ಚೆನ್ನಾಗಿದೆ!   (Kannada - A new car? Looks good!)
+  ಇವತ್ತು ಬಿಸಿಲು ಜಾಸ್ತಿ ಅಲ್ವಾ?   (Kannada - It is very sunny today, no?)
+  ಎಂಚ ಉಲ್ಲರ್?   (Tulu - How are you?)
+  ನಿಧಾನ ಪೋಲೆ!   (Tulu - Go slowly!)
+  ಕಾರ್ ಮಸ್ತ್ ಲಾಯಿಕ್ ಉಂಡು!   (Tulu - The car is very nice!)
+
+[CHAT / man]
+  ಏ ಮಾರಾಯ, ನಿಧಾನ ಹೋಗು!   (Kannada - Hey friend, go slow!)
+  ಅಣ್ಣ, ಕಾರ್ಕಳಕ್ಕೆ ಹೋಗ್ತೀರಾ?   (Kannada - Brother, going to Karkala?)
+  ಒಳ್ಳೆ ಕಾರು ಮಾರಾಯ!   (Kannada - Nice car, friend!)
+
+[CHAT / woman]
+  ಅಣ್ಣಾ, ನಿಧಾನವಾಗಿ ಹೋಗಿ, ಮಕ್ಕಳು ಇದ್ದಾರೆ!   (Kannada - Brother, go slowly, there are children!)
+  ಅಯ್ಯೋ, ಎಷ್ಟು ಜೋರಾಗಿ ಹೋಗ್ತಿದ್ದೀರಿ!   (Kannada - Oh, how fast you are going!)
+  ಅಂಗಡಿಗೆ ಹೋಗ್ತಿದ್ದೀನಿ   (Kannada - I am going to the shop)
+
+[CHAT / elder]
+  ಮಗ, ನಿಧಾನ ಹೋಗು ಮಗ   (Kannada - Son, go slowly son)
+  ದೇವರು ಒಳ್ಳೇದು ಮಾಡಲಿ   (Kannada - May God bless you)
+  ನಮ್ಮ ಕಾಲದಲ್ಲಿ ಈ ಕಾರು ಇರಲಿಲ್ಲ!   (Kannada - In our time there was no such car!)
+
+[CHAT / kid]
+  ಅಣ್ಣಾ, ಒಂದು ರೌಂಡ್ ಕರ್ಕೊಂಡು ಹೋಗಿ!   (Kannada - Brother, take me for a round!)
+  ಹಾಯ್ ಅಣ್ಣ, ಟಾಟಾ!   (Kannada - Hi brother, bye bye!)
+  ಮಸ್ತ್ ಲಾಯಿಕ್ ಉಂಡು ಕಾರ್!   (Tulu - Very nice car!)
+
+[CHAT / bus]
+  ಸೈಡ್ ಕೊಡಿ, ಸೈಡ್!   (Kannada - Give side, side!)
+  ಕಾರ್ಕಳ ಕಾರ್ಕಳ, ಉಡುಪಿ ಉಡುಪಿ, ಹತ್ತಿ ಹತ್ತಿ!   (Kannada - Karkala Karkala, Udupi Udupi, get in!)
+  ಸೈಡ್ ಕೊರ್ಲೆ!   (Tulu - Give side!)
+
+[CHAT / auto]
+  ಅಣ್ಣ, ಆಟೋ ಬೇಕಾ?   (Kannada - Brother, need an auto?)
+  ಬೈಲೂರಿಂದ ಕಾರ್ಕಳ, ಬನ್ನಿ ಅಣ್ಣ!   (Kannada - Bailur to Karkala, come brother!)
+  ಬಲೆ, ಬಲೆ, ಆಟೋ ಉಂಡು!   (Tulu - Come, come, auto is here!)
+
+[CHAT / bike]
+  ಏ, ನೋಡ್ಕೊಂಡು ಹೋಗಿ!   (Kannada - Hey, watch where you go!)
+  ದಾರಿ ಬಿಡಿ ಅಣ್ಣ!   (Kannada - Leave the way, brother!)
+  ಲೇಟಾಯ್ತು, ಸೈಡ್ ಕೊಡಿ!   (Kannada - I am late, give side!)
+
+[CHAT / horn]
+  ಯಾಕೆ ಹಾರ್ನ್ ಮಾಡ್ತೀರಿ, ಬರ್ತೀನಿ!   (Kannada - Why honk, I am coming!)
+  ಒಂದು ನಿಮಿಷ, ಬರ್ತೀನಿ!   (Kannada - One minute, I am coming!)
+  ಹಾರ್ನ್ ಬೇಡ ಮಾರಾಯ, ಹೋಗ್ತೀನಿ!   (Kannada - No horn friend, I am going!)

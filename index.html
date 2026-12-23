@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bailur Drive</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;700;800&family=Outfit:wght@400;600;700;800;900&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+<canvas id="view"></canvas>
+<div class="hud" id="mission"><b id="mt">Loading village…</b><span id="md"></span><span id="ma"></span><div id="dist"><svg id="arrow" viewBox="0 0 24 24"><path d="M12 2l8 18-8-5-8 5z"/></svg><span id="dv"></span></div></div>
+<canvas class="hud" id="map" aria-label="Map. Tap to enlarge"></canvas>
+<div id="tools"><button id="bCam">Camera</button><button id="bLook">Look back</button><button id="bHorn">Horn</button><button id="bMute" aria-label="Mute">Mute</button><button id="bMenu">Menu</button></div>
+<div class="hud" id="stone"><div class="top" id="spd">0</div><div class="u" id="clk">km/h</div><div id="fuel"><i style="width:100%"></i></div><div id="score">0 pts</div><div id="wallet">₹0</div></div>
+<button id="enter" type="button">Get out</button><div class="hud" id="pumpTip">Press E or tap here to refuel (₹50)</div><div class="hud" id="toast" role="status"></div><div class="hud" id="sub"></div>
+<div class="pad" id="steer"><div id="wheel" aria-label="Steering wheel, drag to turn"><svg viewBox="-50 -50 100 100"><circle r="44" fill="rgba(20,30,22,.5)" stroke="#fbf7ea" stroke-width="5"/><circle r="35" fill="none" stroke="#fbf7ea" stroke-width="1.5" opacity=".5"/><path d="M-40 5H-9M9 5H40M0 9V43" stroke="#fbf7ea" stroke-width="7" stroke-linecap="round"/><circle r="9" fill="#e8b91c"/><rect x="-3.5" y="-48" width="7" height="13" rx="2" fill="#e8b91c"/></svg></div><div id="arrows"><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button></div></div>
+<div class="pad" id="pedal"><button data-k="down" aria-label="Brake or reverse">BRAKE</button><button data-k="brake" aria-label="Jump">JUMP</button><button data-k="run" aria-label="Run">RUN</button><button data-k="up" aria-label="Accelerate">GAS</button></div>
+<div id="opts" hidden><div id="osheet"><h2>Menu</h2>
+<div class="orow"><span class="l">Steering</span><div class="seg" id="oStyle"><button data-v="wheel">Wheel</button><button data-v="arrows">Arrows</button></div></div>
+<div class="orow"><label for="oSens">Steering sensitivity</label><input id="oSens" type="range" min="60" max="160" step="10"></div>
+<div class="orow"><span class="l">Button size</span><div class="seg" id="oSize"><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Large</button></div></div>
+<div class="orow"><label for="oAuto">Auto gas (use brake to stop)</label><input id="oAuto" type="checkbox"></div>
+<div class="orow"><label for="oLeft">Left-handed layout</label><input id="oLeft" type="checkbox"></div>
+<div class="orow"><label for="oTouch">Show touch controls</label><input id="oTouch" type="checkbox"></div>
+<div class="orow"><span class="l">Camera</span><div class="seg" id="oCam"></div></div>
+<div class="orow"><span class="l">Time of day</span><div class="seg" id="oTime"><button data-v="auto">Auto</button><button data-v="morning">Morning</button><button data-v="day">Day</button><button data-v="evening">Evening</button><button data-v="night">Night</button></div></div>
+<div class="orow"><label for="oVol">Sound volume</label><input id="oVol" type="range" min="0" max="100" step="5"></div>
+<div class="orow"><label for="oTalk">Kannada and Tulu voices</label><input id="oTalk" type="checkbox"></div>
+<div class="orow"><span class="l">Game</span><div class="obtns"><button id="bNight">Night</button><button id="bSound">Sound on</button><button id="bReset">Reset car</button><button id="bFull">Fullscreen</button></div></div>
+<p style="font-size:12px;margin:6px 0 0;opacity:.85">Drag the screen to look around, pinch to zoom, hold Look back to see behind you.</p>
+<button id="oDone">Back to game</button></div></div>
+<div id="introBox"><video id="introv" playsinline preload="auto" disablepictureinpicture></video><button id="skipIntro" type="button" aria-label="Skip intro">Skip intro<i>&#9654;&#9654;</i></button><div id="introHint">Tap for sound</div></div>
+<div id="title" hidden><div class="k">Udupi district · Karkala taluk</div><h2>Bailur <span>Drive</span></h2><div class="kn">ಬೈಲೂರು ಡ್ರೈವ್</div><div class="tag">Ten trips through a hill-road village</div><div class="tap">Tap to begin</div></div>
+<div id="cover">
+  <div id="mmBg"></div>
+  <div id="mmBackdropShade"></div>
+
+  <div id="mmTopBar">
+    <div class="mm-badge">UDUPI DISTRICT · KARKALA</div>
+    <div class="mm-ver">BUILD v4.0</div>
+  </div>
+
+  <div id="mmUI">
+    <div id="mmLogo">
+      <h1><span class="a">BAILUR</span> <span class="b">DRIVE</span></h1>
+      <div class="kn">ಬೈಲೂರು ಡ್ರೈವ್</div>
+      <p class="mm-sub">Open-world coastal Karnataka driving & exploration. Walk, talk in Tulu & Kannada, visit temples, and climb Umikkal Hill.</p>
+    </div>
+
+    <div id="mmLoadWrap">
+      <div id="mmLoadBar"><i id="mmLoadFill"></i></div>
+      <span id="mmLoadTxt">Preparing Bailur village…</span>
+    </div>
+
+    <div id="mmBtns">
+      <button id="go" disabled><span>Loading…</span></button>
+      <div class="mm-row">
+        <button id="bMode" class="mb" type="button"><span>Mode</span><small id="modeLbl">Story missions</small></button>
+        <button id="bOpts" class="mb" type="button">Settings</button>
+      </div>
+      <div class="mm-row">
+        <button id="bHow" class="mb ghost" type="button">Controls & Guide</button>
+        <button id="again" class="mb ghost" type="button" hidden>New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mmShowcase">
+    <div id="mmPanels"><div class="pn p1"></div><div class="pn p2"></div><div class="pn p3"></div></div>
+  </div>
+
+  <div id="mmMode" class="mmx" hidden>
+    <div class="mmbox">
+      <h2>Select Game Mode</h2>
+      <div class="mcards">
+        <button class="mcard" data-m="story" type="button"><b>Story Missions</b><span>16 trips across Bailur. Fuel up, pick up passengers, visit temples & earn rupees.</span></button>
+        <button class="mcard" data-m="free" type="button"><b>Free Roam</b><span>No timer, no limits. Drive, walk as Sheru, and talk with villagers anywhere.</span></button>
+        <button class="mcard" data-m="night" type="button"><b>Night Cruise</b><span>Explore after dark with street lights, temple lamps, lasers & park fireworks.</span></button>
+      </div>
+      <button id="mmModeBack" class="mb ghost" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="mmHow" class="mmx" hidden>
+    <div class="mmbox">
+      <h2>Controls & Guide</h2>
+      <div class="how">
+        <div><b>Driving</b><br>WASD / Arrow keys to drive. Space for handbrake, H for horn, C to switch camera, B to look back, R to reset car.</div>
+        <div><b>On Foot (Sheru)</b><br>F to get out / enter car. W to walk, Shift to run, Space to jump, A/D to turn.</div>
+        <div><b>Interact</b><br>Press E when near shops, temples, school, park, or petrol pumps to talk or refuel. Toggle Tulu / ಕನ್ನಡ inside dialogue.</div>
+        <div><b>Mobile / Touch</b><br>Use the on-screen wheel, GAS/BRAKE/RUN/JUMP pedals, and the yellow button to get out or in.</div>
+      </div>
+      <button id="mmHowBack" class="mb ghost" type="button">Back</button>
+    </div>
+  </div>
+</div>
+
+<button id="talkTip" class="talk-tip hidden" type="button">[E] Talk</button>
+<div id="dlgBox" class="dlg-box hidden" role="dialog" aria-live="polite">
+  <div class="dlg-head">
+    <span id="dlgSpeaker" class="dlg-speaker">Shopkeeper</span>
+    <span id="dlgZone" class="dlg-zone"></span>
+    <div class="dlg-lang" id="dlgLang">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="tulu">Tulu</button>
+      <button type="button" data-lang="kn">ಕನ್ನಡ</button>
+    </div>
+    <button id="dlgClose" type="button" class="dlg-skip" aria-label="Skip dialogue">Skip [ESC]</button>
+  </div>
+  <div id="dlgText" class="dlg-text"></div>
+  <div id="dlgReplies" class="dlg-replies"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.js","three/addons/":"./js/lib/addons/"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
